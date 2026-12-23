@@ -20,7 +20,7 @@ This guide describes the current early build. Seura isn't finished yet, so a few
 
 1. Download the `.dmg` file from the [releases page](https://github.com/seura-photos/seura/releases) and open it.
 2. Drag **Seura Photos** to **Applications**, then open it.
-3. The early builds aren't signed by a registered developer yet, so the first time, macOS says it can't check the app. Open **System Settings → Privacy & Security**, scroll down, and choose **Open Anyway**.
+3. The early builds aren't signed by a registered developer yet, so the first time, macOS blocks it. Open **System Settings → Privacy & Security**, scroll down, and choose **Open Anyway**.
 
 Signed installers, which open without these warnings, are coming in the beta.
 
@@ -35,7 +35,7 @@ iPhones save photos as HEIC. On a Mac, Seura shows them with nothing extra. On W
 - HEIF Image Extensions, free
 - HEVC Video Extensions, free or inexpensive, depending on your PC
 
-Many PCs already have them. Without them, a HEIC photo's thumbnail says **Needs Microsoft's HEIF and HEVC extensions**, and opening it says which one is missing. After installing them, quit and reopen Seura.
+Many PCs already have them. Without them, a HEIC photo's thumbnail says **Needs Microsoft's HEIF and HEVC extensions**, and opening it says what's missing. After installing them, scroll or switch folders to load the photos again; if they still don't appear, quit and reopen Seura.
 
 Most iPhone photos reach a Windows PC as JPEG anyway, through OneDrive's camera upload, iCloud for Windows, or a USB transfer.
 
@@ -49,13 +49,13 @@ It also tells you where Seura keeps its own files: a folder called **Seura Photo
 
 A library folder includes all the folders inside it. Add more with the **+** beside FOLDERS in the sidebar (on a Mac, also **File → Add Folder…**).
 
-- The sidebar shows only folders that hold photos, each with its photo count. Selecting one shows the photos directly in it, not in its subfolders.
+- The sidebar shows the folders you added and any folders inside them that hold photos, each with its photo count. Selecting one shows the photos directly in it, not in its subfolders.
 - Seura shows **JPEG, HEIC, and PNG** photos and ignores other files. For an iPhone Live Photo, it shows the still photo.
 - While Seura runs, new, changed, renamed, and deleted photos show up within a few seconds. Changes made while it was closed are found when you next open it.
 - Hidden files and folders, and the Recycle Bin and Trash, are skipped.
 - A folder on a drive that isn't connected stays in your library, marked **Not connected**, and comes back when the drive does.
-- In a read-only folder, you can view photos but not tag, rate, or edit them, and the Info panel says why.
-- To stop showing a folder, right-click it and choose **Remove from library…**. Its photos and their edits stay where they are.
+- In a read-only folder, you can view photos, but tags, ratings, and edits can't be saved. The Info panel says so.
+- To stop showing a folder you added, right-click it and choose **Remove from library…**. Its photos and their edits stay where they are.
 
 ## Your photos are safe
 
@@ -66,9 +66,9 @@ Seura never modifies, moves, renames, or copies your photos. The only exception 
 The first time you edit, tag, or rate a photo, Seura creates a small file beside it, named after the photo: `IMG_1234.jpg` gets `IMG_1234.jpg.seura.json`. It holds that photo's edits, tags, and rating, and its recent changes for undo, in plain readable text, in the open [Seura edit format](https://github.com/seura-photos/edit-format) that any app can implement.
 
 - Keep it beside the photo. If you copy or move a photo to another place, take its `.seura.json` file too.
-- When a photo has no edits, tags, or rating left, its file goes to the Recycle Bin or Trash.
+- When a photo has no edits, tags, or rating left, its file goes to the Recycle Bin or Trash. On Windows, on a drive with no Recycle Bin, such as a USB stick or memory card, the file is deleted instead, since nothing is left in it.
 - If another app or a newer version of Seura added something Seura doesn't understand, it's kept, and a notice says it isn't shown.
-- If the file can't be read, Seura never overwrites it. The photo shows unedited with a warning, and **Start over** sets the old file aside in Seura's folder and begins again.
+- If the file can't be read, Seura never overwrites it. The photo shows unedited with a warning, and **Start over** sets the old file aside in Seura's folder and begins again with no edits, tags, or rating.
 - If the file is changed elsewhere, for example synced from another computer, Seura picks up the change. If that photo is open in the Editor, it asks whether to keep your version or load theirs.
 
 ### Seura's own folder
@@ -78,7 +78,7 @@ Everything else Seura keeps is in the **Seura Photos** folder in your home folde
 - `settings.json`: your library folders and other settings, readable text.
 - `Presets`: one file for each preset you save.
 - `marks.json`: photos you've marked for deletion in a review.
-- `Seura Photos Cache`: thumbnails and the library's index, about 500 MB for every 10,000 photos. It's always safe to delete; Seura rebuilds it. If your library is in a cloud-synced folder, though, the next launch reads every edit file again, which downloads any that are only in the cloud (see [Cloud-synced folders](#cloud-synced-folders)). A **Clear** button in Settings, which keeps the index and so avoids that, is coming in the next build.
+- `Seura Photos Cache`: thumbnails and the library's index, roughly 500 MB for every 10,000 photos. It's always safe to delete; Seura rebuilds it (on Windows, quit Seura first). If you chose to store thumbnails somewhere else on the Welcome screen, it's there instead. If your library is in a cloud-synced folder, though, the next launch reads every edit file again, which downloads any that are only in the cloud (see [Cloud-synced folders](#cloud-synced-folders)). A **Clear** button in Settings, which keeps the index and so avoids that, is coming in the next build.
 - `Unreadable edit files`: old edit files set aside by Start over.
 
 Exports go only to the folders you choose. Seura sends nothing about you anywhere: it has no telemetry and no account.
@@ -107,7 +107,7 @@ In the Library and the Viewer, you can rotate (`[` and `]`), Enhance (A), and ra
 Press **E** or choose **Edit**. The tools run top to bottom in the order you'd usually use them:
 
 - **Enhance:** one click to fix brightness and color. It sets the light and color sliders, which you can then adjust; pressing it again doesn't make it stronger.
-- **Crop and straighten (C):** choose a ratio (Freeform, Original, 1:1, 4:3, 3:2, 16:9, 5:4, each landscape or portrait), drag the box, and straighten up to 45° either way. The crop shrinks so no empty corners show. Enter applies, Esc cancels.
+- **Crop and straighten (C):** choose a ratio (Original, Freeform, 1:1, 4:3, 3:2, 16:9, or 5:4), landscape or portrait where that applies, drag the box, and straighten up to 45° either way. The crop shrinks so no empty corners show. Enter applies, Esc cancels.
 - **Rotate and flip.** A crop turns with the photo.
 - **Light:** Brightness, Contrast, Highlights, Shadows.
 - **Color:** Temperature (Cool to Warm), Tint (Green to Magenta), Saturation.
@@ -115,7 +115,7 @@ Press **E** or choose **Edit**. The tools run top to bottom in the order you'd u
 - **Red-eye (R):** click or drag over each red eye; drag a circle to move it, and press Delete to remove it. `[` and `]` change the circle's size. Zoom in to reach small eyes, and hold Space and drag to move around. There's no automatic detection.
 - **Presets:** point at one to preview it, click to apply it.
 
-Sliders change the photo as you drag, and double-clicking one resets it. To compare with the original, hold `\` or the **Compare** button. Zoom works as in the Viewer, and the filmstrip, or the arrow keys, move to the next photo without leaving the Editor.
+Sliders change the photo as you drag, and double-clicking one resets it. To compare with the original, hold `\` or the **Hold to compare** button. Zoom works as in the Viewer, and the filmstrip, or the arrow keys, move to the next photo without leaving the Editor.
 
 **Revert to original**, at the bottom, removes all of Seura's edits to the photo, after asking in place. Tags and ratings stay, and you can undo it.
 
@@ -125,7 +125,7 @@ Every change is saved by itself, a moment after you make it; the Editor says **E
 
 ### Undo
 
-- **In the Editor,** Ctrl+Z (Cmd+Z) steps back through that photo's own changes, its last 50, even after you've closed and reopened Seura.
+- **In the Editor,** Ctrl+Z (Cmd+Z) steps back through that photo's own changes, its last 50, even after you've closed and reopened Seura. While Crop or Red-eye is open, it steps back through that tool's changes.
 - **Elsewhere,** Ctrl+Z undoes your last action, whatever is selected now, such as a rating given to five photos, and a message says what was undone. Seura remembers the last 10 actions until you quit. Redo is Shift+Ctrl+Z, or Ctrl+Y on Windows (Shift+Cmd+Z on a Mac).
 - Moving photos to the Recycle Bin or Trash can't be undone this way; restore them from there.
 
@@ -143,7 +143,7 @@ Press 0 to 5, or click a star in the Info panel. Clicking the current rating's s
 
 ### Search and filters
 
-The search box (Ctrl+F, or Cmd+F) finds photos by file name or tag across your whole library as you type. Esc ends the search.
+The search box (Ctrl+F, or Cmd+F) finds photos by file name or tag across your whole library as you type. To end the search, press Esc in the box, clear it, or choose a folder or tag.
 
 **Filter** narrows what's shown by minimum rating, tags, edited or not, and date taken. Active filters stay set as you move between folders, until you clear them or restart Seura.
 
@@ -160,12 +160,12 @@ Review takes you through photos one at a time, as large as the window allows, so
 - **Start:** press **R** or **Review** in the Library. With several photos selected, it reviews those; otherwise everything the grid shows.
 - **One key for each action:** ← and → move between photos, 0 to 5 rate, `[` and `]` rotate, A enhances, T tags, E opens the Editor, and X marks the photo for deletion. Rating doesn't move you on, so you can rate and then tag.
 - **Marking deletes nothing yet.** Marked photos are deleted only when you finish the review and confirm. Marks are kept if you leave the review or quit, and marked photos show dimmed in the Library, where X or **Unmark** in the Info panel takes a mark off.
-- **Finishing:** after the last photo, a summary shows what you rated, edited, tagged, and marked, then offers to move the marked photos to the Recycle Bin or Trash in one step, and to export the photos you rated highest. ← takes you back to the last photo if you want to change something first.
+- **Finishing:** after the last photo, a summary shows what you rated, edited, tagged, and marked, then offers to move the marked photos to the Recycle Bin or Trash in one step, and to export the photos rated at least a number of stars you choose (4 to start). ← takes you back to the last photo if you want to change something first.
 - **Esc** leaves at any time; everything you've done is already saved.
 
 ### New photos
 
-When new photos arrive in your library's folders, whether Seura was open or not, a banner offers to review just those: **84 new photos in Summer. Sort through them one at a time?** Your own exports, and the photos of a folder you've just added, don't count.
+When new photos arrive in your library's folders, whether Seura was open or not, a banner offers to review just those: **84 new photos in Summer. Sort through them one at a time?** Your own exports, renamed photos, and the photos of a folder you've just added don't count.
 
 ## Deleting photos
 
@@ -173,13 +173,13 @@ Select photos and press Delete (Cmd+Delete on a Mac), or right-click and choose 
 
 - Photos always go to the Recycle Bin or Trash, never deleted permanently, together with their `.seura.json` files. To get a photo back with its edits, tags, and rating, restore both.
 - A photo in a cloud-synced folder is deleted from the cloud and your other devices too; the confirmation names the service.
-- Some photos are left as they are, and the confirmation says why: photos only in the cloud, photos in read-only folders, and on Windows, photos on a USB stick, memory card, or network share, where deleting would be permanent. Delete those in File Explorer or Finder, which warn you first.
+- Some photos are left as they are, and the confirmation says why: photos only in the cloud, photos in read-only folders, and on Windows, photos on a USB stick, memory card, or network share, where deleting would be permanent. To delete a photo that's only in the cloud, use its cloud service, or download it first. To delete one from a USB stick, memory card, or network share, use File Explorer.
 
 ## Exporting
 
 Select photos and press Ctrl+E (Cmd+E), or choose **Export**. Choose:
 
-- **Where:** any folder. Seura remembers it, starting with your Pictures folder.
+- **Save to:** any folder. Seura remembers it, starting with your Pictures folder.
 - **Format:** JPEG, with a quality setting, or PNG.
 - **Size:** original, or a longest side of up to 2048, 1600, or 1024 pixels, or your own limit. Smaller photos are never enlarged.
 - **Details:** remove location data, and include tags and rating as keywords other photo apps can read.
@@ -196,11 +196,12 @@ Seura works with folders synced by OneDrive, Dropbox, iCloud Drive, and similar 
 
 ### What downloads a photo
 
-Adding a synced folder and browsing it never downloads a photo: photos only in the cloud show their thumbnails, with a small cloud badge. A photo is downloaded, one at a time, only when you:
+Adding a synced folder and browsing it never downloads a photo: photos only in the cloud show their thumbnails, with a small cloud badge, or a tile that says **In the cloud** where there's no thumbnail. (Google Drive on Windows is the exception; see [Known issues](#known-issues).) A photo is downloaded, one at a time, only when you:
 
 - open it in the Viewer or Editor;
 - Enhance it, open it in another app, or export it;
-- or, in a review, choose **Download as I go**.
+- choose **Download as I go** in a review;
+- or finish a review and move marked photos to the Recycle Bin or Trash, which downloads the marked ones that are only in the cloud first.
 
 Rotating, rating, tagging, pasting edits, applying presets, and marking for deletion never download a photo. When a selection includes cloud photos, Enhance and Export say how many and how much will download before they start.
 
@@ -222,7 +223,7 @@ The cloud badge comes back within a few seconds.
 
 ### Deleting
 
-On Windows, a downloaded photo in a OneDrive or Dropbox folder goes to the Recycle Bin and leaves the service on all your devices. Photos only in the cloud are left alone, since Windows would delete them without the Recycle Bin. On a Mac, see [Known issues](#known-issues).
+On Windows, a downloaded photo in a OneDrive folder goes to the Recycle Bin and leaves OneDrive on all your devices; other services should work the same way, but this isn't tested yet. Photos only in the cloud are left alone, since Windows would delete them without the Recycle Bin, except when you finish a review, which offers to download them first. On a Mac, see [Known issues](#known-issues).
 
 When a photo's last edit, tag, or rating is removed, its small `.seura.json` file goes to the Recycle Bin or Trash, and some services then say a file was deleted. The photo itself isn't affected, and Seura explains this the first time.
 
@@ -231,7 +232,7 @@ When a photo's last edit, tag, or rating is removed, its small `.seura.json` fil
 | Service | Windows | Mac |
 | --- | --- | --- |
 | OneDrive | Works | Works, except deleting |
-| Dropbox | Works, mostly tested | Not tested yet; deleting doesn't work |
+| Dropbox | Partly tested | Not tested yet; deleting doesn't work |
 | Google Drive | Photos aren't recognized as in the cloud yet | Not tested yet; deleting doesn't work |
 | iCloud Drive | Expected to work, not tested yet | Expected to work, not tested yet |
 
@@ -251,8 +252,9 @@ Ctrl on Windows is Cmd on a Mac. Single keys don't act while you're typing in a 
 | Action | Keys | Where |
 | --- | --- | --- |
 | Open a photo | Enter, or double-click | Library |
-| Go back | Esc | Everywhere |
+| Go back | Esc | Viewer, Editor, Review |
 | Next, previous photo | → ← | Viewer, Editor, Review |
+| First, last photo | Home, End | Review |
 | Rotate left, right | `[` `]` | Library, Viewer, Editor, Review |
 | Enhance | A | Library, Viewer, Editor, Review |
 | Rate | 0 to 5 | Library, Viewer, Review |
@@ -270,31 +272,35 @@ Ctrl on Windows is Cmd on a Mac. Single keys don't act while you're typing in a 
 | Export | Ctrl+E | Everywhere |
 | Search | Ctrl+F | Library |
 | Select all | Ctrl+A | Library |
-| Delete | Delete (Cmd+Delete on a Mac) | Library, Viewer |
+| Delete | Delete (Cmd+Delete on a Mac) | Library, Viewer (on a Mac, also the Editor) |
+| Show in Finder | Option+Cmd+R, Mac only | Library, Viewer |
+| Open in default app | Option+Cmd+O, Mac only | Library, Viewer |
 | Photo menu | Shift+F10 | Library, Viewer |
 
-On Windows, there's no menu bar: **About** is under the **⋯** button at the right end of the toolbar. On a Mac, everything is in the menu bar.
+On Windows, there's no menu bar: **About Seura Photos** is under the **⋯** button at the right end of the toolbar. On a Mac, everything is in the menu bar.
 
 ## Uninstalling
 
 - **Windows:** uninstall Seura Photos from **Settings → Apps**, like any other program.
 - **Mac:** drag Seura Photos from Applications to the Trash.
 
-Either way, your photos aren't touched, and two things stay until you remove them:
+Either way, your photos aren't touched, and these stay until you remove them:
 
-- The **Seura Photos** folder in your home folder: your settings, presets, and cache. It's safe to delete.
+- The **Seura Photos** folder in your home folder: your settings, presets, marks from reviews, and cache. You can delete it, but look in `Unreadable edit files` first if there's one: those files may still hold edits, tags, and ratings you want.
+- The cache, if you chose to store thumbnails somewhere else.
 - The `.seura.json` files beside your photos. They hold your edits, tags, and ratings, so delete them only if you no longer want those.
+- Small graphics caches that Windows or macOS keeps for the app. They're harmless.
 
-A Clean up command that removes these for you, from a single folder or the whole library, is coming in the beta.
+A Clean up command that removes your edit files, the cache, and Seura's own folder for you is coming in the beta.
 
 ## Known issues
 
 - **Restoring from the Trash on a Mac:** Finder may offer **Put Back** for a deleted photo but not for its `.seura.json` file. Move that file back to the same folder too, to keep the photo's edits, tags, and rating.
-- **Deleting cloud photos on a Mac:** macOS doesn't let Seura move photos in OneDrive, Google Drive, and Dropbox folders to the Trash. Seura explains this and offers **Show in Finder**, where you can delete them.
-- **Google Drive on Windows:** Seura can't yet tell which photos are only in the cloud, so it may download them, and shows no cloud badges.
-- **Network shares on a Mac:** where a drive has no Trash, deleting photos reports that they couldn't be moved, and removing a photo's last tag or rating doesn't work. Nothing is lost.
+- **Deleting cloud photos on a Mac:** Seura can't move photos in OneDrive, Google Drive, and Dropbox folders to the Trash. Seura explains this and offers **Show in Finder**, where you can delete them.
+- **Google Drive on Windows:** Seura can't yet tell which photos are only in the cloud, so it may download them, and shows no cloud badges. Deleting one sends it to the Recycle Bin like any other photo.
+- **Network shares on a Mac:** where a drive has no Trash, deleting photos may report that they couldn't be moved, and removing a photo's last tag or rating may not work. Nothing is lost.
 - **Bright iPhone photos on a Mac:** on a Mac with an XDR display, iPhone HEIC photos can look brighter in Apple's Photos than in Seura, which shows the standard picture.
 
 ## Getting help
 
-To report a problem or ask a question, [open an issue on GitHub](https://github.com/seura-photos/seura/issues). Saying which build you have helps: on Windows, choose **⋯ → About**; on a Mac, **Seura Photos → About Seura Photos**. Both have a Copy button for the version.
+To report a problem or ask a question, [open an issue on GitHub](https://github.com/seura-photos/seura/issues). Saying which build you have helps: on Windows, choose **⋯ → About Seura Photos**, which has a **Copy** button for the version; on a Mac, **Seura Photos → About Seura Photos** shows it.
