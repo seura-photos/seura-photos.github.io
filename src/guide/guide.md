@@ -28,6 +28,8 @@ Signed installers, which open without these warnings, are coming in the beta.
 
 There are no automatic updates yet. To update, download the new build and install it over the old one; your library, edits, and settings stay. The [devlog](/devlog/) announces each new build. Automatic update checks are coming in the beta.
 
+If you're updating from 0.5.0 or earlier, Seura renames its `Cache` folder to `Seura Photos Cache` the first time the new version opens, and keeps the thumbnails in it.
+
 ## HEIC photos on Windows
 
 iPhones save photos as HEIC. On a Mac, Seura shows them with nothing extra. On Windows, it uses Windows' own decoder, which needs two extensions from the Microsoft Store:
@@ -43,11 +45,11 @@ Most iPhone photos reach a Windows PC as JPEG anyway, through OneDrive's camera 
 
 The first time you open Seura, the Welcome screen asks which folders hold your photos, suggesting your Pictures folder. Choose **Get started**, and the Library opens while thumbnails fill in.
 
-It also tells you where Seura keeps its own files: a folder called **Seura Photos** in your home folder. If that folder is synced to a cloud service, Seura says so and offers to store its thumbnails somewhere else, since they'd use space and be uploaded too.
+It also tells you where Seura keeps its own files: a folder called **Seura Photos** in your home folder. If that folder is synced to a cloud service, Seura says so and offers to store its thumbnails somewhere else, since they'd use space and be uploaded too. It makes a **Seura Photos Cache** folder in the place you choose, which you can move later in [Settings](#settings).
 
 ## Your library
 
-A library folder includes all the folders inside it. Add more with the **+** beside FOLDERS in the sidebar (on a Mac, also **File → Add Folder…**).
+A library folder includes all the folders inside it. Add more with the **+** beside FOLDERS in the sidebar (on a Mac, also **File → Add Folder…**), or add and remove folders in [Settings](#settings).
 
 - The sidebar shows the folders you added and any folders inside them that hold photos, each with its photo count. Selecting one shows the photos directly in it, not in its subfolders.
 - Seura shows **JPEG, HEIC, and PNG** photos and ignores other files. For an iPhone Live Photo, it shows the still photo.
@@ -78,7 +80,7 @@ Everything else Seura keeps is in the **Seura Photos** folder in your home folde
 - `settings.json`: your library folders and other settings, readable text.
 - `Presets`: one file for each preset you save.
 - `marks.json`: photos you've marked for deletion in a review.
-- `Seura Photos Cache`: thumbnails and the library's index, roughly 500 MB for every 10,000 photos. It's always safe to delete; Seura rebuilds it (on Windows, quit Seura first). If you chose to store thumbnails somewhere else on the Welcome screen, it's there instead. If your library is in a cloud-synced folder, though, the next launch reads every edit file again, which downloads any that are only in the cloud (see [Cloud-synced folders](#cloud-synced-folders)). A **Clear** button in Settings, which keeps the index and so avoids that, is coming in the next build.
+- `Seura Photos Cache`: thumbnails and the library's index, roughly 500 MB for every 10,000 photos. Nothing in it can be lost, since Seura rebuilds it. If you've moved it, it's in the place you chose instead. To empty it, use **Clear** in [Settings](#settings) rather than deleting the folder: after a deletion by hand, Seura has to read every edit file in your library again, which downloads any that are only in the cloud.
 - `Unreadable edit files`: old edit files set aside by Start over.
 
 Exports go only to the folders you choose. Seura sends nothing about you anywhere: it has no telemetry and no account.
@@ -208,7 +210,8 @@ Rotating, rating, tagging, pasting edits, applying presets, and marking for dele
 Your tags, ratings, and edits are kept only in the small `.seura.json` file beside each photo, a few KB each, so Seura downloads that file whenever it needs to read it. Usually that's one photo's file, when you work with that photo: rating, tagging, rotating, or pasting edits onto it, copying its edits, or after it was edited on another device. Many download at once only:
 
 - when you add a folder: every edit file in it;
-- on the first launch after the `Seura Photos Cache` folder was deleted by hand: every edit file in your library.
+- on the first launch after the `Seura Photos Cache` folder was deleted by hand: every edit file in your library;
+- after you choose **Clear** in Settings: only the edit files of edited photos, to make their thumbnails again.
 
 While a photo downloads, Seura shows its thumbnail with the size being downloaded. Move on whenever you like; the download may still finish in the background. If it fails, **Try again** appears.
 
@@ -245,6 +248,18 @@ Two services aren't folders Seura can use:
 
 Seura shows photos with their true colors: it honors each photo's color profile, so an iPhone's wide-gamut colors look right, and it follows the color description a PNG file carries. A PNG made by an app that labels its colors unusually may look a little different in Seura than in apps that ignore the label.
 
+## Settings
+
+On Windows, choose **⋯ → Settings…** or press Ctrl+, (comma). On a Mac, choose **Seura Photos → Settings…** or press Cmd+, (comma). Each change applies at once.
+
+- **Library folders:** add folders, or remove them from the library. Removing one leaves its photos and their edits where they are.
+- **Cache:** where Seura keeps thumbnails and the library's index, and how much space they take.
+  - **Move…** puts the cache somewhere else, such as a drive with more space. Seura makes a `Seura Photos Cache` folder in the place you choose and copies the thumbnails there. If the move fails, the cache stays where it was.
+  - **Clear** deletes the thumbnails and the index, after asking, and Seura makes them again, which can take a while. Your photos, edits, tags, ratings, and settings aren't touched.
+- **Seura's folder:** where your settings and presets are, with **Open folder** to see them.
+- **Export defaults:** the format, size, and details the Export dialog starts with. The dialog also remembers what you choose there.
+- **Updates:** whether Seura may check for updates automatically. Nothing checks for them yet; your choice is kept for when it does.
+
 ## Keyboard shortcuts
 
 Ctrl on Windows is Cmd on a Mac. Single keys don't act while you're typing in a text box. Rating and tagging aren't available in the Editor, which is for editing the photo itself; rate and tag in the Library, Viewer, or Review.
@@ -270,6 +285,7 @@ Ctrl on Windows is Cmd on a Mac. Single keys don't act while you're typing in a 
 | Redo | Shift+Ctrl+Z, or Ctrl+Y on Windows | Everywhere |
 | Copy edits, paste edits | Shift+Ctrl+C, Shift+Ctrl+V | Everywhere |
 | Export | Ctrl+E | Everywhere |
+| Settings | Ctrl+, | Everywhere |
 | Search | Ctrl+F | Library |
 | Select all | Ctrl+A | Library |
 | Delete | Delete (Cmd+Delete on a Mac) | Library, Viewer (on a Mac, also the Editor) |
@@ -277,7 +293,7 @@ Ctrl on Windows is Cmd on a Mac. Single keys don't act while you're typing in a 
 | Open in default app | Option+Cmd+O, Mac only | Library, Viewer |
 | Photo menu | Shift+F10 | Library, Viewer |
 
-On Windows, there's no menu bar: **About Seura Photos** is under the **⋯** button at the right end of the toolbar. On a Mac, everything is in the menu bar.
+On Windows, there's no menu bar: **Settings…** and **About Seura Photos** are under the **⋯** button at the right end of the toolbar. On a Mac, everything is in the menu bar.
 
 ## Uninstalling
 
@@ -287,7 +303,7 @@ On Windows, there's no menu bar: **About Seura Photos** is under the **⋯** but
 Either way, your photos aren't touched, and these stay until you remove them:
 
 - The **Seura Photos** folder in your home folder: your settings, presets, marks from reviews, and cache. You can delete it, but look in `Unreadable edit files` first if there's one: those files may still hold edits, tags, and ratings you want.
-- The cache, if you chose to store thumbnails somewhere else.
+- The `Seura Photos Cache` folder, if you chose to keep it somewhere else.
 - The `.seura.json` files beside your photos. They hold your edits, tags, and ratings, so delete them only if you no longer want those.
 - Small graphics caches that Windows or macOS keeps for the app. They're harmless.
 
